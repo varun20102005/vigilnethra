@@ -1,0 +1,13 @@
+[Unit]
+Description=VigilNetra Automatic Recovery Watchdog Service
+After=vigilnetra.service
+
+[Service]
+Type=simple
+User=pi
+ExecStart=/bin/bash -c 'while true; do curl -sf http://localhost:8000/api/status > /dev/null || systemctl restart vigilnetra.service; sleep 15; done'
+Restart=always
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target
