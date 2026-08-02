@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  vigilnetra-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vigilnetra_blackbox
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - MQTT_BROKER_HOST=mosquitto
+      - DATABASE_URL=sqlite:///./database/vigilnetra.db
+    volumes:
+      - ./database:/app/database
+      - ./logs:/app/logs
+      - ./reports:/app/reports
+      - ./models:/app/models
+    devices:
+      # Video device passthrough for webcam (if available on Linux/Pi)
+      - "/dev/video0:/dev/video0"
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: vigilnetra_mqtt_broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    restart: unless-stopped

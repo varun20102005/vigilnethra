@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+# Runtime database
+database/*.db
+database/*.db-wal
+database/*.db-shm
+
+# Generated reports
+reports/pdf/
+reports/ply/
+reports/*.html
+reports/*.json
+
+# Runtime logs
+logs/
+
+# Coverage
+.coverage
+coverage.json
+
+# Videos
+*.avi
+*.mp4

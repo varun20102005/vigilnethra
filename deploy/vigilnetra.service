@@ -1,0 +1,33 @@
+[Unit]
+Description=VigilNetra AI Automotive Black Box & Telematics Daemon
+After=network.target network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/vigilnetra
+ExecStart=/home/pi/vigilnetra/venv/bin/python main.py
+Restart=always
+RestartSec=5s
+WatchdogSec=15s
+
+# Memory & CPU Optimizations for Raspberry Pi Zero 2W (512MB RAM)
+MemoryHigh=380M
+MemoryMax=450M
+CPUWeight=100
+IOWeight=100
+
+# Environment Variables
+Environment=PYTHONUNBUFFERED=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+Environment=MKL_NUM_THREADS=1
+
+# Standard Output & Error Logging
+StandardOutput=append:/home/pi/vigilnetra/logs/vigilnetra.log
+StandardError=append:/home/pi/vigilnetra/logs/vigilnetra_error.log
+
+[Install]
+WantedBy=multi-user.target
